@@ -1,8 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { useDispatch, useSelector } from "react-redux";
-import type { RootState, AppDispatch } from "@/store";
+import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { login, register } from "@/store/authSlice";
 
 export default function AuthPage() {
@@ -13,9 +12,9 @@ export default function AuthPage() {
     password: "",
     name: "",
   });
-  const dispatch = useDispatch<AppDispatch>();
-  const { loading, error, message, user } = useSelector(
-    (state: RootState) => state.auth
+  const dispatch = useAppDispatch();
+  const { loading, error, message, user } = useAppSelector(
+    (state) => state.auth
   );
   useEffect(() => {
     if (user) {

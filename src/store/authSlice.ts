@@ -1,7 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
-// Async thunk for logout
-export const logoutThunk = createAsyncThunk(
+
+export const logout = createAsyncThunk(
   "auth/logout",
   async (_, { rejectWithValue }) => {
     try {
@@ -97,17 +97,17 @@ const authSlice = createSlice({
         state.loading = false;
         state.error = action.payload as string;
       })
-      .addCase(logoutThunk.pending, (state) => {
+      .addCase(logout.pending, (state) => {
         state.loading = true;
         state.error = "";
         state.message = "";
       })
-      .addCase(logoutThunk.fulfilled, (state, action) => {
+      .addCase(logout.fulfilled, (state, action) => {
         state.loading = false;
         state.user = null;
         state.message = action.payload?.message || "Đăng xuất thành công!";
       })
-      .addCase(logoutThunk.rejected, (state, action) => {
+      .addCase(logout.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload as string;
         state.user = null;

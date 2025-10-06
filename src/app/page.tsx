@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
-import { logoutThunk } from "@/store/authSlice";
+import { logout } from "@/store/authSlice";
 import { useRouter } from "next/navigation";
 
 export default function Home() {
@@ -10,7 +10,7 @@ export default function Home() {
   const { user, loading } = useAppSelector((state) => state.auth);
 
   const handleLogout = async () => {
-    await dispatch(logoutThunk());
+    await dispatch(logout());
     router.push("/auth");
   };
 
